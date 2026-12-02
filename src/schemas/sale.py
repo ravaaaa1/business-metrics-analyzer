@@ -3,7 +3,7 @@ from decimal import Decimal
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Month = Annotated[str, Field(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")]
+Month = Annotated[str, Field(pattern=r"^(?:[1-9][0-9]{3}|0[1-9][0-9]{2}|00[1-9][0-9]|000[1-9])-(0[1-9]|1[0-2])$")]
 Revenue = Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=2)]
 Cost = Annotated[Decimal, Field(ge=0, max_digits=12, decimal_places=2)]
 Positive = Annotated[int, Field(gt=0)]
@@ -42,3 +42,4 @@ class SaleUpdate(BaseModel):
 class SaleRead(SaleCreate):
     model_config = ConfigDict(from_attributes=True)
     id: int
+
