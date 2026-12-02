@@ -16,7 +16,7 @@ from src.database import SessionLocal
 from src.models import Kpi, MetricSetting, Product, Report, Sale, User
 from src.queries import get_kpi_dashboard
 
-MODELS = (User, Product, Sale, MetricSetting, Kpi, Report)
+MODELS = (User, Product, Sale, Kpi, Report)
 METRICS = {
     "revenue": ("SUM(revenue)", "total_revenue"),
     "profitability": ("(SUM(revenue) - SUM(cost)) / SUM(revenue) * 100", "profitability"),
@@ -53,8 +53,9 @@ def seed(session):
             products.append(Product(name=name, category=category,
                                     price=Decimal(rng.randint(10000, 500000)) / 100,
                                     description=fake.sentence(nb_words=8)))
+    existing = set(session.scalars(select(MetricSetting.metric_name)))
     settings = [MetricSetting(metric_name=name, formula=formula, is_active=True)
-                for name, (formula, _) in METRICS.items()]
+                for name, (formula, _) in METRICS.items() if name not in existing]
     session.add_all([*users, *products, *settings])
     session.flush()
     for i in range(1, 501):
@@ -92,3 +93,4 @@ if __name__ == "__main__":
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
     print("Created: 10 users, 20 products, 500 sales, 4 metric settings, 24 KPI, 3 report records.")
+

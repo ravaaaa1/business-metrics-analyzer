@@ -5,3 +5,13 @@ alembic>=1.14,<2
 Faker==37.12.0
 python-dotenv>=1,<2
 pytest>=7,<9
+pydantic>=2,<3
+fastapi
+uvicorn
+httpx
+tenacity
+celery[redis]
+redis
+pytest-asyncio<1
+pytest-cov
+respx

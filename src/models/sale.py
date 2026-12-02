@@ -10,6 +10,7 @@ from src.database import Base
 class Sale(Base):
     __tablename__ = "sales"
     __table_args__ = (
+        CheckConstraint("status <> 'won' OR revenue > 0", name="ck_won_positive_revenue"),
         Index("ix_sales_sale_date_id", "sale_date", "id"),
         CheckConstraint("status IN ('won', 'lost', 'open')", name="ck_sales_status"),
         CheckConstraint("revenue >= 0 AND cost >= 0", name="ck_sales_money"),
@@ -37,3 +38,4 @@ class Sale(Base):
     @property
     def month(self) -> str:
         return self.sale_date.strftime("%Y-%m")
+
