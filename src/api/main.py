@@ -66,3 +66,6 @@ async def rates(pairs: list[tuple[str, str]]):
 
 from src.api.celery_routes import router as celery_router
 app.include_router(celery_router)
+
+from src.api.background_routes import router as background_router
+app.include_router(background_router, prefix='/local')
