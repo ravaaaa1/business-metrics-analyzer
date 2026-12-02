@@ -63,3 +63,6 @@ def rate(base: str, target: str):
 @app.post("/rates/batch")
 async def rates(pairs: list[tuple[str, str]]):
     return await fetch_rates_concurrently(pairs)
+
+from src.api.celery_routes import router as celery_router
+app.include_router(celery_router)
