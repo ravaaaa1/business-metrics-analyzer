@@ -29,3 +29,24 @@
 ## Планируемые метрики
 - Выручка по месяцам
 - Рентабельность (Profitability)
+
+## База данных (ПЗ № 5)
+
+[Схема, запуск, проверки и презентация](docs/database/README.md).
+
+## Практическое занятие № 6
+
+[Защита и запуск](docs/services/defense.md) · [Презентация](docs/services/PZ06.pptx) · [Отчёт pytest](docs/services/pytest-coverage.txt)
+
+```mermaid
+flowchart LR
+  DB["База ПЗ № 5"] --> Common["pz6/common · задания 1–8"]
+  Common --> A["А · Ровинский · Celery + Redis"]
+  Common --> B["Б · Корякин (nik-auri) · BackgroundTasks"]
+  A --> Integrated["feature/business-logic"]
+  B --> Integrated
+  Integrated --> PR["PR № 7 в main"]
+```
+
+[Общая ветка](https://github.com/ravaaaa1/business-metrics-analyzer/tree/pz6/common) · [Ветка Ровинского](https://github.com/ravaaaa1/business-metrics-analyzer/tree/pz6/a-rovinskiy-celery) · [Ветка Корякина](https://github.com/ravaaaa1/business-metrics-analyzer/tree/pz6/b-koryakin-backgroundtasks) · [Pull Request](https://github.com/ravaaaa1/business-metrics-analyzer/pull/7)
+
