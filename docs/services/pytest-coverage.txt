@@ -1,7 +1,7 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.7, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\romar\anaconda3\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\romar\Documents\Codex\2026-12-17\new-chat\work\repo
+rootdir: <project>
 plugins: anyio-4.16.0, Faker-37.12.0, asyncio-0.26.0, cov-7.1.0, respx-0.23.1
 asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
 collecting ... collected 27 items
