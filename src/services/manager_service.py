@@ -28,8 +28,8 @@ class ManagerService:
     def delete(self, manager_id: int) -> None:
         with self.uow as u:
             self._require_manager(u, manager_id)
-            if u.sales.has_manager(manager_id):
-                raise ConflictError("У менеджера есть сделки")
+            if u.sales.has_orders(manager_id):
+                raise ConflictError("У менеджера есть заказы")
             u.users.delete(manager_id)
 
     @staticmethod

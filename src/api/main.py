@@ -1,7 +1,9 @@
-from fastapi import FastAPI, Depends
+from typing import Annotated
+
+from fastapi import FastAPI, Body, Depends
 from fastapi.responses import JSONResponse
 from src.domain.exceptions import DomainError, NotFoundError, ValidationError, ConflictError
-from src.schemas.sale import SaleCreate, SaleRead, SaleUpdate, Month
+from src.schemas.sale import Month, SaleCreate, SaleImportItem, SaleImportRead, SaleRead, SaleUpdate
 from src.schemas.manager import ManagerData, ManagerRead
 from src.services.sale_service import SaleService
 from src.services.manager_service import ManagerService
@@ -29,6 +31,15 @@ def sales():
 @app.post("/sales", status_code=201)
 def create(data: SaleCreate, service=Depends(sales)) -> SaleRead:
     return service.create(data)
+
+
+@app.post("/sales/import/{month}")
+def import_sales(
+    month: Month,
+    items: Annotated[list[SaleImportItem], Body(min_length=1, max_length=500)],
+    service=Depends(sales),
+) -> list[SaleImportRead]:
+    return service.import_month(month, items)
 
 
 @app.get("/sales")

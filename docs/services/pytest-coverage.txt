@@ -4,33 +4,35 @@ cachedir: .pytest_cache
 rootdir: <project>
 plugins: anyio-4.16.0, Faker-37.12.0, asyncio-0.26.0, cov-7.1.0, respx-0.23.1
 asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collecting ... collected 27 items
+collecting ... collected 29 items
 
 tests/test_api.py::test_http_and_background PASSED                       [  3%]
-tests/test_api.py::test_local_kpi_rejects_invalid_month_without_recalculation PASSED [  7%]
-tests/test_api.py::test_worker_result PASSED                             [ 11%]
-tests/test_api.py::test_manager_lifecycle_and_role_guard PASSED          [ 14%]
-tests/test_api.py::test_catalog_lifecycle[products-data0-changes0] PASSED [ 18%]
-tests/test_api.py::test_catalog_lifecycle[kpi-data1-changes1] PASSED     [ 22%]
-tests/test_api.py::test_worker_retries_transient_database_error PASSED   [ 25%]
-tests/test_business_logic.py::test_invalid_input[changes0] PASSED        [ 29%]
-tests/test_business_logic.py::test_invalid_input[changes1] PASSED        [ 33%]
-tests/test_business_logic.py::test_invalid_input[changes2] PASSED        [ 37%]
-tests/test_business_logic.py::test_invalid_input[changes3] PASSED        [ 40%]
-tests/test_business_logic.py::test_invalid_input[changes4] PASSED        [ 44%]
-tests/test_business_logic.py::test_sale_lifecycle PASSED                 [ 48%]
-tests/test_business_logic.py::test_fake_product_missing PASSED           [ 51%]
-tests/test_business_logic.py::test_rollback PASSED                       [ 55%]
-tests/test_business_logic.py::test_kpi PASSED                            [ 59%]
-tests/test_queries.py::test_get_sales_by_month PASSED                    [ 62%]
-tests/test_queries.py::test_get_total_revenue PASSED                     [ 66%]
-tests/test_queries.py::test_get_sales_with_manager_and_product PASSED    [ 70%]
-tests/test_queries.py::test_get_kpi_dashboard PASSED                     [ 74%]
-tests/test_queries.py::test_empty_dashboard PASSED                       [ 77%]
-tests/test_queries.py::test_invalid_period PASSED                        [ 81%]
-tests/test_queries.py::test_foreign_key_is_enforced PASSED               [ 85%]
-tests/test_rates.py::test_rate PASSED                                    [ 88%]
-tests/test_rates.py::test_retries PASSED                                 [ 92%]
+tests/test_api.py::test_local_kpi_rejects_invalid_month_without_recalculation PASSED [  6%]
+tests/test_api.py::test_worker_result PASSED                             [ 10%]
+tests/test_api.py::test_manager_lifecycle_and_role_guard PASSED          [ 13%]
+tests/test_api.py::test_catalog_lifecycle[products-data0-changes0] PASSED [ 17%]
+tests/test_api.py::test_catalog_lifecycle[kpi-data1-changes1] PASSED     [ 20%]
+tests/test_api.py::test_worker_retries_transient_database_error PASSED   [ 24%]
+tests/test_api.py::test_month_import_replays_and_rolls_back_conflicting_batches PASSED [ 27%]
+tests/test_api.py::test_delete_manager_preserves_deal_without_orders PASSED [ 31%]
+tests/test_business_logic.py::test_invalid_input[changes0] PASSED        [ 34%]
+tests/test_business_logic.py::test_invalid_input[changes1] PASSED        [ 37%]
+tests/test_business_logic.py::test_invalid_input[changes2] PASSED        [ 41%]
+tests/test_business_logic.py::test_invalid_input[changes3] PASSED        [ 44%]
+tests/test_business_logic.py::test_invalid_input[changes4] PASSED        [ 48%]
+tests/test_business_logic.py::test_sale_lifecycle PASSED                 [ 51%]
+tests/test_business_logic.py::test_fake_product_missing PASSED           [ 55%]
+tests/test_business_logic.py::test_rollback PASSED                       [ 58%]
+tests/test_business_logic.py::test_kpi PASSED                            [ 62%]
+tests/test_queries.py::test_get_sales_by_month PASSED                    [ 65%]
+tests/test_queries.py::test_get_total_revenue PASSED                     [ 68%]
+tests/test_queries.py::test_get_sales_with_manager_and_product PASSED    [ 72%]
+tests/test_queries.py::test_get_kpi_dashboard PASSED                     [ 75%]
+tests/test_queries.py::test_empty_dashboard PASSED                       [ 79%]
+tests/test_queries.py::test_invalid_period PASSED                        [ 82%]
+tests/test_queries.py::test_foreign_key_is_enforced PASSED               [ 86%]
+tests/test_rates.py::test_rate PASSED                                    [ 89%]
+tests/test_rates.py::test_retries PASSED                                 [ 93%]
 tests/test_rates.py::test_batch PASSED                                   [ 96%]
 tests/test_sale_service.py::test_sale_creation_with_fake_repository PASSED [100%]
 
@@ -43,7 +45,7 @@ src\__init__.py                                  0      0   100%
 src\api\background_routes.py                    11      0   100%
 src\api\catalog.py                              51      0   100%
 src\api\celery_routes.py                        12      0   100%
-src\api\main.py                                 58      4    93%   26, 36, 76, 81
+src\api\main.py                                 62      2    97%   87, 92
 src\database.py                                 28      0   100%
 src\domain\exceptions.py                        12      0   100%
 src\infrastructure\external\rate_client.py      27      1    96%   14
@@ -58,16 +60,16 @@ src\queries.py                                  30      1    97%   17
 src\repositories\base.py                        22      0   100%
 src\repositories\kpi.py                         11      0   100%
 src\repositories\product.py                      4      0   100%
-src\repositories\sale.py                        19      0   100%
+src\repositories\sale.py                        31      0   100%
 src\schemas\manager.py                           8      0   100%
-src\schemas\sale.py                             35      1    97%   38
+src\schemas\sale.py                             40      1    98%   38
 src\services\catalog.py                         23      0   100%
 src\services\kpi_service.py                     13      0   100%
 src\services\manager_service.py                 33      0   100%
-src\services\sale_service.py                    39      2    95%   17, 26
+src\services\sale_service.py                    58      2    97%   46, 51
 src\uow.py                                      31      2    94%   36-37
 src\worker\celery_app.py                         4      0   100%
 src\worker\tasks.py                              8      0   100%
 --------------------------------------------------------------------------
-TOTAL                                          574     11    98%
-============================= 27 passed in 13.03s =============================
+TOTAL                                          614      9    99%
+============================= 29 passed in 12.35s =============================

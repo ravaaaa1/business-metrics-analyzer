@@ -40,6 +40,8 @@
 
 [Защита и запуск](docs/services/defense.md) · [Презентация](docs/services/PZ06.pptx) · [Отчёт pytest](docs/services/pytest-coverage.txt)
 
+Пакетный импорт за месяц доступен через `POST /sales/import/{month}`. Повтор одного пакета с теми же внешними идентификаторами возвращает уже созданные продажи. Пример запроса и порядок демонстрации KPI приведены в сценарии защиты.
+
 ```mermaid
 flowchart LR
   DB["База ПЗ № 5"] --> Common["pz6/common · задания 1–8"]

@@ -43,3 +43,12 @@ class SaleRead(SaleCreate):
     model_config = ConfigDict(from_attributes=True)
     id: int
 
+
+class SaleImportItem(SaleCreate):
+    model_config = ConfigDict(extra="forbid")
+    external_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,42}$")
+
+
+class SaleImportRead(SaleRead):
+    external_id: str
+

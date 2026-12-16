@@ -11,6 +11,7 @@ class Sale(Base):
     __tablename__ = "sales"
     __table_args__ = (
         CheckConstraint("status <> 'won' OR revenue > 0", name="ck_won_positive_revenue"),
+        CheckConstraint("orders_count = 0 OR manager_id IS NOT NULL", name="ck_sales_orders_have_manager"),
         Index("ix_sales_sale_date_id", "sale_date", "id"),
         CheckConstraint("status IN ('won', 'lost', 'open')", name="ck_sales_status"),
         CheckConstraint("revenue >= 0 AND cost >= 0", name="ck_sales_money"),
@@ -30,10 +31,12 @@ class Sale(Base):
     cost: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     orders_count: Mapped[int]
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), index=True)
-    manager_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    manager_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", name="fk_sales_manager_id_users", ondelete="SET NULL"), index=True
+    )
 
     product: Mapped["Product"] = relationship(back_populates="sales")
-    manager: Mapped["User"] = relationship(back_populates="sales")
+    manager: Mapped["User | None"] = relationship(back_populates="sales")
 
     @property
     def month(self) -> str:

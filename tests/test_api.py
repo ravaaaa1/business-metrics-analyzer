@@ -1,3 +1,4 @@
+from datetime import date
 from unittest.mock import patch
 import httpx
 import pytest
@@ -7,7 +8,7 @@ from sqlalchemy.exc import OperationalError
 from src.api.main import app, sales
 from src.services.sale_service import SaleService
 from src.services.kpi_service import KpiService
-from src.models import User
+from src.models import Sale, User
 from src.worker.tasks import recalculate_kpi
 from test_business_logic import DATA, uow
 
@@ -124,3 +125,48 @@ def test_worker_retries_transient_database_error():
 
     assert result.get() == {"cost": "70"}
     assert calculate.call_count == 2
+
+
+@pytest.mark.asyncio
+async def test_month_import_replays_and_rolls_back_conflicting_batches(uow):
+    month = DATA["month"]
+    path = f"/sales/import/{month}"
+    first = DATA | {"external_id": "sale-001"}
+    second = DATA | {"external_id": "sale-002"}
+    with patch("src.api.main.UnitOfWork", return_value=uow):
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://test"
+        ) as client:
+            batch = await client.post(path, json=[second, first])
+            assert batch.status_code == 200
+            assert [item["external_id"] for item in batch.json()] == ["sale-002", "sale-001"]
+            assert (await client.post(path, json=[second, first])).json() == batch.json()
+            assert (await client.post(path, json=[first, first])).status_code == 422
+            assert (await client.post("/sales/import/2026-02", json=[first])).status_code == 422
+            conflict = await client.post(path, json=[
+                DATA | {"external_id": "sale-000"},
+                first | {"cost": 60},
+            ])
+            assert conflict.status_code == 409
+            assert len((await client.get("/sales", params={"month": month})).json()) == 2
+    assert KpiService(uow).calculate_for_month(month)["revenue"] == 200
+
+
+@pytest.mark.asyncio
+async def test_delete_manager_preserves_deal_without_orders(uow):
+    with uow:
+        deal = Sale(
+            deal_id="open-001", status="open", sale_date=date(2026, 1, 3),
+            department="sales", revenue=0, cost=0, orders_count=0, manager_id=1, product_id=1,
+        )
+        uow.sales.add(deal)
+        uow.session.flush()
+        deal_id = deal.id
+    with patch("src.api.main.UnitOfWork", return_value=uow):
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://test"
+        ) as client:
+            assert (await client.delete("/managers/1")).status_code == 204
+            assert (await client.get("/managers/1")).status_code == 404
+    with uow:
+        assert uow.sales.require(deal_id).manager_id is None
