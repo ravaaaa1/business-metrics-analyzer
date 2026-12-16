@@ -33,6 +33,16 @@ async def test_http_and_background(uow):
         app.dependency_overrides.clear()
 
 
+@pytest.mark.asyncio
+async def test_local_kpi_rejects_invalid_month_without_recalculation():
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        with patch("src.api.background_routes.recalculate_local") as recalculate:
+            response = await client.post("/local/kpi/recalculate/2026-13")
+
+    assert response.status_code == 422
+    recalculate.assert_not_called()
+
+
 def test_worker_result(uow):
     test_app = Celery("test", broker="memory://", backend="cache+memory://", set_as_current=False)
     task = test_app.task(recalculate_kpi.run, name="test.recalculate")
