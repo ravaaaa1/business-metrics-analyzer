@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends
 from fastapi.responses import JSONResponse
 from src.domain.exceptions import DomainError, NotFoundError, ValidationError, ConflictError
 from src.schemas.sale import SaleCreate, SaleRead, SaleUpdate, Month
+from src.schemas.manager import ManagerData, ManagerRead
 from src.services.sale_service import SaleService
 from src.services.manager_service import ManagerService
 from src.infrastructure.external.rate_client import RateClient, fetch_rates_concurrently
@@ -48,6 +49,21 @@ def update(sale_id: int, data: SaleUpdate, service=Depends(sales)) -> SaleRead:
 @app.delete("/sales/{sale_id}", status_code=204)
 def delete(sale_id: int, service=Depends(sales)):
     service.delete(sale_id)
+
+
+@app.post("/managers", status_code=201)
+def create_manager(data: ManagerData) -> ManagerRead:
+    return ManagerService(UnitOfWork()).create(data)
+
+
+@app.get("/managers/{manager_id}")
+def get_manager(manager_id: int) -> ManagerRead:
+    return ManagerService(UnitOfWork()).get(manager_id)
+
+
+@app.put("/managers/{manager_id}")
+def update_manager(manager_id: int, data: ManagerData) -> ManagerRead:
+    return ManagerService(UnitOfWork()).update(manager_id, data)
 
 
 @app.delete("/managers/{manager_id}", status_code=204)

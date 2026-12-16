@@ -37,5 +37,5 @@ class Sale(Base):
 
     @property
     def month(self) -> str:
-        return self.sale_date.strftime("%Y-%m")
+        return self.sale_date.isoformat()[:7]
 
