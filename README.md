@@ -24,8 +24,35 @@
  - Python 3.10+ - pandas - matplotlib 
  
 ## Автор
-Студент группы Б1123-38.03.05ба(1), ФИО Ровиснкий Роман Олегович.
+Студент группы Б1123-38.03.05ба(1), ФИО Ровинский Роман Олегович.
 
 ## Планируемые метрики
 - Выручка по месяцам
 - Рентабельность (Profitability)
+
+## База данных (ПЗ № 5)
+
+[Схема, запуск, проверки и презентация](docs/database/README.md).
+
+## Практическое занятие № 6
+
+Работу выполнили Ровинский Роман Олегович и Корякин Никита Иванович, группа б1123-38.03.05ба(1).
+
+[Защита и запуск](docs/services/defense.md) · [Презентация](docs/services/PZ06.pptx) · [Отчёт pytest](docs/services/pytest-coverage.txt)
+
+[Открыть демонстрацию в Google Colab](https://colab.research.google.com/github/ravaaaa1/business-metrics-analyzer/blob/ffdb86a45d6a76959c01e8ec495aa3dfe2f323f3/docs/services/PZ06-Colab.ipynb).
+
+Пакетный импорт за месяц доступен через `POST /sales/import/{month}`. Повтор одного пакета с теми же внешними идентификаторами возвращает уже созданные продажи. Пример запроса и порядок демонстрации KPI приведены в сценарии защиты.
+
+```mermaid
+flowchart LR
+  DB["База ПЗ № 5"] --> Common["pz6/common · задания 1–8"]
+  Common --> A["А · Ровинский · Celery + Redis"]
+  Common --> B["Б · Корякин (nik-auri) · BackgroundTasks"]
+  A --> Integrated["feature/business-logic"]
+  B --> Integrated
+  Integrated --> PR["PR № 7 в main"]
+```
+
+[Общая ветка](https://github.com/ravaaaa1/business-metrics-analyzer/tree/pz6/common) · [Ветка Ровинского](https://github.com/ravaaaa1/business-metrics-analyzer/tree/pz6/a-rovinskiy-celery) · [Ветка Корякина](https://github.com/ravaaaa1/business-metrics-analyzer/tree/pz6/b-koryakin-backgroundtasks) · [Pull Request](https://github.com/ravaaaa1/business-metrics-analyzer/pull/7)
+
