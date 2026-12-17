@@ -40,7 +40,7 @@
 
 [Защита и запуск](docs/services/defense.md) · [Презентация](docs/services/PZ06.pptx) · [Отчёт pytest](docs/services/pytest-coverage.txt)
 
-[Открыть демонстрацию в Google Colab](https://colab.research.google.com/github/ravaaaa1/business-metrics-analyzer/blob/166a9920fb9a1a20030c528f1b5a44d38d4bae96/docs/services/PZ06-Colab.ipynb).
+[Открыть демонстрацию в Google Colab](https://colab.research.google.com/github/ravaaaa1/business-metrics-analyzer/blob/5ad23004fc2058848d4d7435c21e92d9a0a12a77/docs/services/PZ06-Colab.ipynb).
 
 Пакетный импорт за месяц доступен через `POST /sales/import/{month}`. Повтор одного пакета с теми же внешними идентификаторами возвращает уже созданные продажи. Пример запроса и порядок демонстрации KPI приведены в сценарии защиты.
 
